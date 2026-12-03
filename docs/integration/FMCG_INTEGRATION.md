@@ -1,0 +1,8 @@
+# FMCG integration boundary
+
+VoiceOrder owns its repository, auth, schema, and deployment. Sahyadri's API, identity contract, database model, order fields and idempotency behavior remain unconfirmed. The first version serves versioned exports and a local demo adapter with VoiceOrder's own contract.
+
+- Export only immutable, confirmed orders to an authorized operator. Initial VoiceOrder JSON includes `schemaVersion`, `orderId`, `retailerRef`, `confirmedAt` and reviewed `lines`. Each line has a validated SKU, catalogue product label, decimal quantity serialized as a string, sale unit, pack-size value and unit, and optional validated conversion count. CSV emits one row per line with the order ID, retailer reference and confirmation time. Export dates in UTC ISO 8601 and encode text fields safely for spreadsheets.
+- Allow optional downstream pricing or catalogue fields only after ownership and semantics are agreed. Strip audio, raw transcripts, AI intermediate results, tokens and identifiers unnecessary to downstream import.
+- Design a boundary accepting a versioned confirmed-order payload and returning an explicit receipt or failure. Keep the demo adapter local to VoiceOrder. Key delivery attempts by order and destination and persist receipts so a retry after a lost response cannot create a duplicate local submission.
+- Before a production adapter is built, obtain the partner's approved schema, tenant and retailer ID mapping, auth, units, rate limits, idempotency, retry behavior and reconciliation rules. Test against partner-owned sandbox credentials with permission. No client application changes are assumed by this design.
