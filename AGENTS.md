@@ -8,3 +8,5 @@ Read [PROJECT_STATUS.md](PROJECT_STATUS.md), [REQUIREMENTS.md](REQUIREMENTS.md) 
 - Apply bounded timeouts, retries, file size limits, and usage reservations. Treat an unknown upstream result as an unknown charge. Record sanitized error categories, request IDs, timings and usage. Keep audio, transcripts, real catalogues, customer data, and credentials out of Git and logs.
 - Test every slice with supported inputs and relevant errors. Report benchmark results only from an executed run. Update [TESTING.md](TESTING.md) and [docs/benchmark/SPEECH_BENCHMARK.md](docs/benchmark/SPEECH_BENCHMARK.md) with results and unresolved failures.
 - Update status, requirements, architecture, security and deployment docs when behavior changes. Append material changes and significant prompts to [CHANGELOG.md](CHANGELOG.md) and [PROMPT_HISTORY.md](PROMPT_HISTORY.md). Record actual PR and deployment links only after verification.
+
+Local commands for the speech module are `npm ci`, `npm run typecheck`, and `npm test`. The Node test runner covers the dependency-free HTTP adapter. Add Vitest and Playwright when browser and application integration need them.

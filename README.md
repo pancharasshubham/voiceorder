@@ -14,4 +14,14 @@ The initial release uses the official OpenAI API for transcription and structure
 | [FMCG integration](docs/integration/FMCG_INTEGRATION.md) | VoiceOrder export contract and integration boundary |
 | [ROADMAP.md](ROADMAP.md) | December 3–27, 2026 delivery sequence and contest checklist |
 
-Public repository, hosted demo URL and run instructions are recorded here as those milestones are verified.
+## Local checks
+
+Use Node.js 24 or later. This repository currently contains the transcription adapter and local tests. The PWA and API routes are later milestones.
+
+```sh
+npm ci
+npm run typecheck
+npm test
+```
+
+The suite uses a simulated transport and needs no OpenAI key. A live smoke test, public repository and hosted demo URL will be recorded here once verified.
