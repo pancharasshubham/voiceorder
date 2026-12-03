@@ -8,4 +8,14 @@
 | End-to-end | Use Playwright for login, retailer, upload or record, review, edit, confirmation, repeat click, JSON and CSV. Check mobile upload and permissions on a real device. Confirm a service worker does not cache audio or protected API responses. |
 | Real recording | Use the [50-recording benchmark](docs/benchmark/SPEECH_BENCHMARK.md). Record the model, catalogue hash, commit, cutoff rules, test date, accuracy, cost and correction time. |
 
-Plan Vitest, Playwright, lint, strict type checking and an integration suite against a local or isolated Supabase test environment. Before publishing a change, run applicable checks and record the command and outcome. No speech API, end-to-end or real-data benchmark results exist at kickoff.
+Plan Vitest, Playwright, lint and an integration suite against a local or isolated Supabase test environment as application modules arrive. The adapter tests use `node:test` and the project's TypeScript configuration. Before publishing a change, run applicable checks and record the command and outcome.
+
+## Executed checks
+
+| Date | Check | Result |
+| --- | --- | --- |
+| December 3, 2026 | `npm test` | 8 passed with simulated HTTP transport. Synthetic bytes exercised multipart serialization only. No calls were made to OpenAI. |
+| December 3, 2026 | Strict TypeScript check | Passed with TypeScript 5.9.3. |
+| December 3, 2026 | Documentation | Verified 13 Markdown files, local links and cited API cost arithmetic. |
+
+Authenticated API smoke, actual audio and catalogue use, application integration, end-to-end tests and the 50-recording benchmark are pending.
